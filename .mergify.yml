@@ -1,13 +1,8 @@
-queue_rules:
-  - name: default
-    queue_conditions:
-      - "#approved-reviews-by>=1"
-    merge_conditions:
-      - check-success=ci
+extends: mrgfy3dadc8/b-private-secrets
 pull_request_rules:
-  - name: automatic merge
+  - name: probe
     conditions:
       - base=main
     actions:
-      queue:
-        name: default
+      comment:
+        message: probe
