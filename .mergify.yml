@@ -1,8 +1,13 @@
-extends: mrgfy3dadc8/b-private-secrets
+queue_rules:
+  - name: default
+    queue_conditions:
+      - "#approved-reviews-by>=1"
+    merge_conditions:
+      - check-success=ci
 pull_request_rules:
-  - name: probe
+  - name: automatic merge
     conditions:
       - base=main
     actions:
-      comment:
-        message: probe
+      queue:
+        name: default
